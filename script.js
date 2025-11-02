@@ -2,20 +2,20 @@ document.addEventListener('DOMContentLoaded', function () {
   const projects = [
     {
       title: 'Wedding Webite',
-      description: 'My first wedding website',
+      description: 'Wedding website',
       link: 'https://www.salvatoretetiana.at',
       image: 'img/firstproject.png'
     },
     {
       title: 'Artsy Bot',
-      description: 'My first scraping bot',
+      description: 'Scraping bot in C#',
       link: 'https://github.com/Julyjujuy/ArtsyBot',
       image: 'img/artsybot.webp'
     },
     // removed old Alumni project
     {
       title: 'Bottega Marchi',
-      description: 'BottegaMarchi.com website',
+      description: 'Bottega Marchi website',
       link: 'https://bottegamarchi.com',
       image: 'img/bottegamarchi.png'
     }
