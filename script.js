@@ -25,17 +25,17 @@ document.addEventListener('DOMContentLoaded', function () {
   if (container) {
     projects.forEach(project => {
       const card = document.createElement('div');
-      card.className = 'group relative rounded-lg border border-zinc-800 bg-zinc-950/50 p-4 hover:border-accent/70 transition';
+      card.className = 'group relative rounded-lg border border-zinc-800 bg-zinc-950/50 p-4 hover:border-accent/70 transition h-full flex flex-col';
 
       const cardHTML = `
         <div class="aspect-video rounded-md overflow-hidden bg-zinc-900">
           <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover pixelated transition duration-500 group-hover:scale-105" />
         </div>
-        <div class="mt-4">
+        <div class="mt-4 flex-1">
           <h4 class="font-pixel text-2xl text-zinc-100 drop-shadow-glow"><b>${project.title}</b></h4>
           <p class="text-zinc-400 mt-1">${project.description}</p>
-          <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center justify-center w-full px-4 py-2 rounded-sm bg-accent text-black font-semibold border-2 border-accent/60 hover:bg-accent/90 hover:border-accent transition shadow-[0_0_0_2px_#000_inset,0_0_20px_0_rgba(124,92,255,.35)]">View Project</a>
         </div>
+        <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center w-full px-4 py-2 rounded-sm bg-accent text-black font-semibold border-2 border-accent/60 hover:bg-accent/90 hover:border-accent transition shadow-[0_0_0_2px_#000_inset,0_0_20px_0_rgba(124,92,255,.35)]">View Project</a>
       `;
 
       card.innerHTML = cardHTML;
@@ -89,11 +89,33 @@ document.addEventListener('DOMContentLoaded', function () {
   spawnParticle(pointer.x, pointer.y);
   // periodic spawn to keep presence
   setInterval(() => spawnParticle(pointer.x, pointer.y), 320);
+  // Desktop mouse
   window.addEventListener('mousemove', (e) => {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     spawnParticle(pointer.x, pointer.y);
   });
+  // Pointer events (covers many devices)
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    spawnParticle(pointer.x, pointer.y);
+  });
+  // Touch devices
+  window.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    pointer.x = t.clientX;
+    pointer.y = t.clientY;
+    spawnParticle(pointer.x, pointer.y);
+  }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    pointer.x = t.clientX;
+    pointer.y = t.clientY;
+    spawnParticle(pointer.x, pointer.y);
+  }, { passive: true });
 
   function draw() {
     // clear frame
