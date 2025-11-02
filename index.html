@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: '#0b0b0f',
+            accent: {
+              DEFAULT: '#7c5cff',
+              blue: '#60a5fa',
+              purple: '#a78bfa'
+            }
+          },
+          fontFamily: {
+            pixel: ['VT323', 'monospace'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto']
+          },
+          dropShadow: {
+            glow: ['0 0 8px #7c5cff', '0 0 18px #60a5fa']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-night text-zinc-200 font-sans selection:bg-accent/30">
+  <div id="site-root" class="relative">
+    <canvas id="bg-canvas" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+  <header class="sticky top-0 z-50 border-b border-zinc-800/70 bg-black/40 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#home" class="font-pixel text-3xl text-accent drop-shadow-glow">J A</a>
+      <nav id="navbar" class="flex items-center gap-6 text-zinc-300">
+        <a href="#home" class="hover:text-accent transition">Home</a>
+        <a href="#work" class="hover:text-accent transition">Work</a>
+        <a href="#about" class="hover:text-accent transition">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="relative z-10">
+    <section class="max-w-6xl mx-auto px-4 py-24 md:py-32">
+      <h1 class="font-pixel text-6xl md:text-8xl text-zinc-100 drop-shadow-glow">Julian Alonso</h1>
+      <p class="font-pixel text-2xl text-accent mt-2">Full‑Stack Developer</p>
+      <p class="mt-4 max-w-2xl text-zinc-400">Building clean, performant, and accessible web apps with C#, .NET, JavaScript, and modern frameworks.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#work" class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-accent text-black font-semibold border-2 border-accent/70 hover:bg-accent/90 hover:border-accent transition shadow-[0_0_0_2px_#000_inset,0_0_24px_rgba(124,92,255,.35)]">View Work</a>
+        <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-zinc-900 text-zinc-200 border-2 border-zinc-800 hover:border-accent/60 hover:text-accent transition">Contact</a>
+      </div>
+    </section>
+
+    <section id="work" class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="font-pixel text-4xl text-zinc-100 mb-6">Selected Work</h2>
+      <div class="card-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section id="about" class="max-w-3xl mx-auto px-4 py-16">
+      <h2 class="font-pixel text-4xl text-zinc-100 mb-6">About</h2>
+      <div class="space-y-4 text-zinc-300 leading-relaxed">
+        <p>I am Julian, a fervent advocate for technological advancement and a Full Stack Developer with a rich tapestry of experiences that span the globe—from the lively avenues of Buenos Aires, through the historic waterways of Venice, to my current base in the cultural hub of Vienna. My professional odyssey is fueled by an insatiable curiosity for discovery and a profound commitment to forging exceptional digital landscapes.</p>
+        <p>In the ever-dynamic realm of IT, I stand poised, eager to deploy my comprehensive arsenal of skills in C#, HTML, CSS, and JavaScript, complemented by my proficiency in cutting-edge frameworks and technologies such as Angular, React, Core, and Entity Framework. My expertise extends to constructing vibrant web applications utilizing Razor, alongside a robust capability in database oversight with SQL. This diverse skill set equips me to confront and navigate the complexities of IT challenges with agility and precision.</p>
+        <p>My journey is marked by an unyielding pursuit of growth and excellence. Embracing change as the cornerstone of progress, I have meticulously refined my craft, adapting to the rapid technological evolutions to stay at the forefront of the industry. My passion lies in the art of software development and UI architecture, where I excel in pushing the boundaries of what is possible, striving always to deliver solutions that leave a lasting impact.</p>
+        <p>As I seek new avenues to apply my expertise and contribute to meaningful projects, I invite you to join me in a collaborative venture. Together, let us explore the boundless possibilities of technology and set new benchmarks for innovation and excellence in the digital domain.</p>
+        <p>Should you wish to discuss potential collaborations or explore how my background and skills could benefit your team, please feel free to reach out. Let's harness our collective ingenuity to transform visionary ideas into tangible realities, shaping the future of technological innovation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="relative z-10 border-t border-zinc-800/70 py-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col items-center gap-4">
+      <div class="flex gap-6 text-2xl text-zinc-400">
+        <a class="hover:text-accent transition" href="https://www.linkedin.com/in/julianalonso89" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-linkedin"></ion-icon></a>
+        <a class="hover:text-accent transition" href="https://github.com/Julyjujuy" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon></a>
+      </div>
+      <div class="text-sm text-zinc-500">
+        <a class="hover:text-accent transition" href="https://julianalonso.at/">&copy; Julian Alonso</a>
+      </div>
+    </div>
+  </footer>
+
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
